@@ -1,0 +1,533 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #2c0000, #4a0000);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.slot-machine {
+    width: 100%;
+    max-width: 1100px;
+    background: #1a0000;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    border: 3px solid #ffd700;
+}
+
+/* Top System Bar */
+.system-bar {
+    background: #2a0000;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ffd700;
+    font-size: 12px;
+}
+
+.system-left, .system-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.deposit-btn {
+    background: #ff3838;
+    border: none;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.payin-id {
+    color: #ffd700;
+    font-size: 13px;
+}
+
+.machine-id {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.time-display {
+    color: #ffd700;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.help-exit span {
+    color: #ffd700;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Game Header */
+.game-header {
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(90deg, #8b0000, #b30000, #8b0000);
+    border-bottom: 3px solid #ffd700;
+}
+
+.game-title {
+    font-size: 2.8rem;
+    color: #ffd700;
+    text-shadow: 0 0 5px #ffd700, 0 0 10px #ff0000;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* Main Game Area */
+.game-area {
+    display: flex;
+    padding: 10px;
+    background: #1a0000;
+    min-height: 400px;
+}
+
+/* Left Paylines */
+.paylines-side {
+    width: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.payline-number {
+    width: 30px;
+    height: 30px;
+    background: #4a0000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 8px 0;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px solid #ffd700;
+    cursor: pointer;
+}
+
+.payline-number.active {
+    background: #ffd700;
+    color: #8b0000;
+    border-color: #ffa500;
+    box-shadow: 0 0 8px #ffd700;
+}
+
+/* Main Reels */
+.reels-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+}
+
+.reels-display {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.reel {
+    width: 110px;
+    height: 330px;
+    background: #2a0000;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #ffd700;
+    position: relative;
+}
+
+.reel-strip {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.reel-symbol {
+    height: 110px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    border-bottom: 1px solid #4a0000;
+}
+
+/* Winning Lines */
+.winning-lines {
+    position: absolute;
+    width: 350px;
+    height: 330px;
+    pointer-events: none;
+}
+
+.win-line {
+    position: absolute;
+    height: 3px;
+    background: transparent;
+    width: 100%;
+}
+
+.win-line.active {
+    background: rgba(255, 215, 0, 0.8);
+    box-shadow: 0 0 8px #ffd700;
+}
+
+/* Dice Feature Area Below Reels */
+.dice-feature-area {
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(139, 0, 0, 0.3);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    min-height: 120px;
+}
+
+.dice-feature-area.active {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.dice-feature-title {
+    color: #ffd700;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    display: none;
+    text-shadow: 0 0 5px #ffd700;
+}
+
+.dice-feature-area.active .dice-feature-title {
+    display: block;
+}
+
+.dice-row-feature {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.feature-dice {
+    font-size: 2.5rem;
+    opacity: 0.3;
+    transition: all 0.3s;
+}
+
+.feature-dice.glowing {
+    opacity: 1;
+    animation: diceGlow 0.3s infinite alternate;
+}
+
+@keyframes diceGlow {
+    from { 
+        transform: scale(1);
+        text-shadow: 0 0 5px #ffd700; 
+    }
+    to { 
+        transform: scale(1.2);
+        text-shadow: 0 0 15px #ffd700, 0 0 25px #ffd700; 
+    }
+}
+
+.dice-result {
+    font-size: 1.3rem;
+    color: #ffd700;
+    min-height: 25px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Right Dice Area */
+.dice-side {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.big-dice {
+    font-size: 6rem;
+    margin-bottom: 20px;
+    color: #ffd700;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.suit-symbols {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.suit-symbol {
+    font-size: 1.8rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid #ffd700;
+}
+
+.heart { color: #ff3838; }
+.spade { color: #ffd700; }
+
+/* Bottom Control Bar */
+.control-bar {
+    background: #2a0000;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid #ffd700;
+}
+
+.game-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.info-box {
+    min-width: 120px;
+}
+
+.info-label {
+    color: #ffd700;
+    font-size: 12px;
+    margin-bottom: 3px;
+    font-weight: bold;
+}
+
+.info-value {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.currency {
+    color: #ffd700;
+    font-size: 1rem;
+    margin-left: 2px;
+}
+
+.bet-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+}
+
+.bet-btn {
+    background: #ff3838;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.bet-btn:hover {
+    background: #ff5252;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.game-btn {
+    padding: 8px 15px;
+    background: #ff3838;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    min-width: 100px;
+    transition: background 0.2s;
+    font-weight: bold;
+    border: 1px solid #ffd700;
+}
+
+.game-btn:hover {
+    background: #ff5252;
+}
+
+.game-btn.active {
+    background: #8b0000;
+    color: #ffd700;
+}
+
+#spin-btn {
+    background: linear-gradient(to bottom, #ff3838, #8b0000);
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid #ffd700;
+}
+
+#spin-btn:hover {
+    background: linear-gradient(to bottom, #ff5252, #a30000);
+}
+
+#spin-btn:disabled {
+    background: #555;
+    color: #999;
+    cursor: not-allowed;
+    border-color: #666;
+}
+
+/* Animations */
+.winning-symbol {
+    animation: winFlash 0.8s 3;
+}
+
+@keyframes winFlash {
+    0%, 100% { 
+        transform: scale(1); 
+        filter: brightness(1);
+        background-color: rgba(255, 215, 0, 0.1);
+        border-radius: 5px;
+    }
+    50% { 
+        transform: scale(1.15); 
+        filter: brightness(1.5);
+        background-color: rgba(255, 215, 0, 0.3);
+        box-shadow: 0 0 20px #ffd700;
+    }
+}
+
+.held-reel {
+    border-color: #ff3838 !important;
+    box-shadow: 0 0 15px rgba(255, 56, 56, 0.7) !important;
+    position: relative;
+}
+
+.held-reel::after {
+    content: 'TARTVA';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #ff3838;
+    font-size: 11px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2px;
+    z-index: 10;
+}
+
+.spinning .reel-strip {
+    animation: spinReel 0.1s linear infinite;
+}
+
+@keyframes spinReel {
+    0% { top: 0; }
+    100% { top: -110px; }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .game-area {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .paylines-side {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+        padding-top: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .dice-side {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+        padding-top: 10px;
+        margin-top: 10px;
+    }
+    
+    .big-dice {
+        margin-right: 20px;
+        margin-bottom: 0;
+    }
+    
+    .control-bar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .game-info {
+        justify-content: center;
+    }
+}
+/* Add at the end of your DoubleDice.css */
+.electric-border {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.electric-border canvas {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  border-radius: 16px !important;
+  z-index: 10;
+}
+
+.slot-machine {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: #1a0000;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+  border: 3px solid #ffd700;
+}

@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.sugo-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  font-family: 'Press Start 2P', cursive;
+  image-rendering: pixelated;
+}
+
+.sugo-modal {
+  background: #1a2c3a;
+  padding: 20px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border: 6px solid #c49a6c;
+  box-shadow: inset -3px -3px 0 #0a1a2a, inset 3px 3px 0 #3a5a7a;
+}
+
+.sugo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #ffd700;
+}
+
+.sugo-header h2 {
+  color: #ffd700;
+  font-size: 0.9rem;
+  text-shadow: 2px 2px 0 #8b4513;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pixel-question-large {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: #ffd700;
+  color: #1e3a5f;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 22px;
+  border: 3px solid white;
+  box-shadow: 2px 2px 0 #8b4513;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: #ffd700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #c49a6c;
+  background: #2a1a0f;
+}
+
+.sugo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sugo-section {
+  background: #0f2630;
+  padding: 15px;
+  border-left: 4px solid #ffd700;
+}
+
+.sugo-section h3 {
+  color: #ffd700;
+  font-size: 0.6rem;
+  margin-bottom: 10px;
+}
+
+.sugo-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sugo-section li {
+  color: white;
+  padding: 5px 0;
+  font-size: 0.45rem;
+  line-height: 1.5;
+  border-bottom: 1px solid #3a5a7a;
+}
+
+.sugo-section li:last-child {
+  border-bottom: none;
+}

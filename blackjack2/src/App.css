@@ -1,0 +1,28 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.loading-screen,
+.auth-error-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #ffd700;
+  background: radial-gradient(ellipse at center, #1a2c3a 0%, #0a1c2f 100%);
+  font-size: 1.5rem;
+}
+
+.auth-error-screen a {
+  color: #ffd700;
+  margin-top: 20px;
+  text-decoration: none;
+}
